@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #111111;
+  --gray: #5F6670;
+  --line: #C9CED6;
+  --bg: #FFFFFF;
+  --bg-soft: #F4F7FB;
+  --butter: #F9DD7A;
+  --sky: #7DBBF5;
+  --butter-tint: #FDF5D8;
+  --sky-tint: #EAF4FD;
+  --sky-deep: #2B78C5;
+  --gold: #E5C65A;
+  --hidden: #F1F3F6;
+  --hidden-line: #9AA3B2;
+  --peeked: #B9BDC6;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font: 400 15px/1.6 Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; font-size: 16px; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 2px; }
+
+.screen-bg {
+  background:
+    radial-gradient(40% 30% at 100% 0%, rgba(125,187,245,.45), transparent 70%),
+    radial-gradient(35% 25% at 0% 0%, rgba(249,221,122,.40), transparent 70%),
+    #fff;
+}
+@layer utilities {
+.outer-bg {
+  background:
+    radial-gradient(45% 45% at 100% 0%, rgba(125,187,245,.35), transparent 70%),
+    radial-gradient(40% 40% at 0% 100%, rgba(249,221,122,.35), transparent 70%),
+    #fff;
+}
+}
+.num { font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.field {
+  width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+}
+.field:focus { border-color: var(--ink); outline: none; }
+
+@keyframes screenIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.screen-in { animation: screenIn 250ms ease-out both; }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+.fade-in { animation: fadeIn 200ms ease-out both; }
+@keyframes sheetUp { from { transform: translateY(100%) } to { transform: none } }
+.sheet-up { animation: sheetUp 250ms ease-out both; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px) } to { opacity: 1; transform: translate(-50%, 0) } }
+.toast-in { animation: toastIn 200ms ease-out both; }
+
+/* blind start: number sucked into the ? circle */
+@keyframes suck { 0% { transform: translate(0,0) scale(1); opacity: 1 } 100% { transform: translate(var(--dx), var(--dy)) scale(.05); opacity: 0 } }
+.suck { animation: suck 500ms cubic-bezier(.6,0,.9,.4) forwards; }
+@keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.12) } }
+.pulse { animation: pulse 400ms ease-out 450ms both; }
+
+/* reveal effects */
+@keyframes fogClear { from { clip-path: inset(0 0 0 0) } to { clip-path: inset(0 0 100% 0) } }
+@keyframes blurOut { from { filter: blur(10px) } to { filter: blur(0) } }
+@keyframes curtainL { to { transform: translateX(-105%) } }
+@keyframes curtainR { to { transform: translateX(105%) } }
+@keyframes flapOpen { to { transform: rotateX(180deg) } }
+@keyframes cardUp { from { transform: translateY(30%) } to { transform: translateY(-38%) } }
+@keyframes envFade { 0%,70% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes dialSpin { 0% { transform: rotate(0) } 60% { transform: rotate(420deg) } 100% { transform: rotate(360deg) } }
+@keyframes doorOpen { to { transform: perspective(400px) rotateY(-100deg) } }
+@keyframes cloudL { to { transform: translate(-90%, -20%); opacity: 0 } }
+@keyframes cloudR { to { transform: translate(90%, 20%); opacity: 0 } }
+@keyframes pieceIn { from { transform: translate(var(--px), var(--py)) rotate(var(--pr)); opacity: 0 } 30% { opacity: 1 } to { transform: none; opacity: 1 } }
+@keyframes meteor { from { transform: translate(0,0); opacity: 0 } 15% { opacity: 1 } to { transform: translate(-160px, 160px); opacity: 0 } }
+@keyframes glowIn { from { opacity: 0; transform: scale(.7) } to { opacity: 1; transform: none } }
+@keyframes softFade { from { opacity: 0 } to { opacity: 1 } }
+
+/* eclipse */
+@keyframes eclipseSlide { from { transform: translateX(var(--from)) } to { transform: translateX(0) } }
+@keyframes ringOut { 0% { transform: scale(.85); opacity: 0 } 40% { opacity: 1 } 100% { transform: scale(1.45); opacity: 0 } }
+@keyframes ringIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes bandGrow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
